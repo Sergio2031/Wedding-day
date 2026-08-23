@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f7f1e8">
+	<meta name="description" content="С любовью поздравляем бабушку Томару и дедушку Сережу с годовщиной свадьбы">
+	<title>Томаре и Сереже — с годовщиной свадьбы</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+		:root {
+			--paper: #f7f1e8;
+			--ink: #2f2925;
+			--muted: #756b62;
+			--wine: #8c3f4b;
+			--wine-deep: #632d38;
+			--sage: #778c73;
+			--line: rgba(47, 41, 37, .14);
+			--white: #fffdf9;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			color: var(--ink);
+			background: var(--paper);
+			font-family: 'DM Sans', sans-serif;
+			line-height: 1.6;
+		}
+
+		.page-shell { overflow: hidden; }
+		.topbar {
+			align-items: center;
+			display: flex;
+			justify-content: space-between;
+			margin: 0 auto;
+			max-width: 1180px;
+			padding: 28px 34px;
+		}
+		.mark {
+			color: var(--wine);
+			font-family: 'Playfair Display', serif;
+			font-size: 1.25rem;
+			letter-spacing: .04em;
+		}
+		.nav-link {
+			color: var(--ink);
+			font-size: .78rem;
+			letter-spacing: .16em;
+			text-decoration: none;
+			text-transform: uppercase;
+		}
+		.nav-link:hover { color: var(--wine); }
+
+		.hero {
+			display: grid;
+			gap: clamp(36px, 7vw, 104px);
+			grid-template-columns: minmax(0, .95fr) minmax(340px, .9fr);
+			margin: 0 auto;
+			max-width: 1180px;
+			min-height: 680px;
+			padding: 48px 34px 92px;
+		}
+		.hero-copy { align-self: center; max-width: 620px; }
+		.eyebrow {
+			align-items: center;
+			color: var(--wine);
+			display: flex;
+			font-size: .76rem;
+			font-weight: 700;
+			gap: 12px;
+			letter-spacing: .19em;
+			text-transform: uppercase;
+		}
+		.eyebrow::before { background: var(--wine); content: ''; height: 1px; width: 42px; }
+		h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.08; }
+		h1 {
+			font-size: clamp(3.7rem, 7vw, 6.8rem);
+			letter-spacing: -.045em;
+			margin: 25px 0 28px;
+			max-width: 650px;
+		}
+		h1 em { color: var(--wine); font-style: normal; }
+		.hero-lede { color: var(--muted); font-size: 1.08rem; max-width: 430px; }
+		.hero-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 24px; margin-top: 38px; }
+		.button {
+			background: var(--wine);
+			border: 1px solid var(--wine);
+			color: white;
+			cursor: pointer;
+			font: 700 .76rem 'DM Sans', sans-serif;
+			letter-spacing: .13em;
+			padding: 16px 22px;
+			text-decoration: none;
+			text-transform: uppercase;
+			transition: background .2s, transform .2s;
+		}
+		.button:hover { background: var(--wine-deep); transform: translateY(-2px); }
+		.quiet-link { color: var(--ink); font-size: .9rem; text-decoration: none; }
+		.quiet-link::after { content: '  →'; color: var(--wine); }
+
+		.portrait-wrap { align-self: center; position: relative; }
+		.portrait-wrap::before {
+			border: 1px solid var(--wine);
+			content: '';
+			height: 100%;
+			left: -17px;
+			position: absolute;
+			top: 17px;
+			width: 100%;
+		}
+		.portrait {
+			aspect-ratio: 4 / 5;
+			background: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1100&q=85') center / cover, linear-gradient(145deg, #d9b18b 0 34%, #f5e5ce 34% 64%, #7d9079 64%);
+			filter: saturate(.78);
+			position: relative;
+			z-index: 1;
+		}
+		.portrait-caption {
+			background: var(--white);
+			bottom: -18px;
+			box-shadow: 0 12px 30px rgba(78, 47, 35, .12);
+			left: -35px;
+			padding: 20px 24px;
+			position: absolute;
+			z-index: 2;
+		}
+		.portrait-caption strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.28rem; }
+		.portrait-caption span { color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+
+		.ribbon { background: var(--wine); color: #fff7f0; padding: 18px 34px; }
+		.ribbon-inner { display: flex; justify-content: space-between; margin: 0 auto; max-width: 1112px; }
+		.ribbon span { font-size: .74rem; letter-spacing: .17em; text-transform: uppercase; }
+		.ribbon strong { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 500; }
+
+		.letter-section { margin: 0 auto; max-width: 1180px; padding: 120px 34px 130px; }
+		.section-label { color: var(--sage); font-size: .75rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+		.letter-grid { display: grid; gap: 70px; grid-template-columns: .75fr 1.25fr; margin-top: 22px; }
+		h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); margin: 0; }
+		.letter-copy { font-family: 'Playfair Display', serif; font-size: 1.32rem; line-height: 1.6; max-width: 620px; }
+		.letter-copy p { margin: 0 0 25px; }
+		.signature { color: var(--wine); font-size: 2.1rem; margin-top: 30px; }
+
+		.memories { background: #e5e7d9; padding: 95px 34px 110px; }
+		.memories-inner { margin: 0 auto; max-width: 1112px; }
+		.memories-head { align-items: end; display: flex; justify-content: space-between; margin-bottom: 42px; }
+		.memories h2 { max-width: 470px; }
+		.memories-note { color: var(--muted); max-width: 245px; }
+		.memory-grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+		.memory { background: var(--white); min-height: 235px; padding: 28px; position: relative; }
+		.memory:nth-child(2) { background: var(--wine); color: white; transform: translateY(24px); }
+		.memory:nth-child(3) { background: #d5ae87; }
+		.memory-number { font-size: .78rem; letter-spacing: .1em; opacity: .7; }
+		.memory h3 { font-size: 1.6rem; margin: 48px 0 10px; }
+		.memory p { font-size: .92rem; margin: 0; opacity: .8; }
+
+		.closing { margin: 0 auto; max-width: 1180px; padding: 130px 34px 90px; text-align: center; }
+		.closing h2 { margin: 20px auto; max-width: 760px; }
+		.closing p { color: var(--muted); margin: 0 auto 34px; max-width: 440px; }
+		.heart { color: var(--wine); font-size: 1.4rem; }
+		footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; letter-spacing: .08em; padding: 25px 34px; text-align: center; }
+
+		.reveal { animation: rise .8s both; }
+		.reveal-delay { animation-delay: .16s; }
+		@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+		@media (max-width: 760px) {
+			.topbar, .hero, .letter-section { padding-left: 22px; padding-right: 22px; }
+			.topbar { padding-top: 22px; }
+			.nav-link { font-size: .67rem; }
+			.hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 82px; }
+			h1 { font-size: clamp(3.25rem, 16vw, 5.2rem); }
+			.portrait-wrap { margin: 20px 18px 22px 17px; width: calc(100% - 35px); }
+			.portrait-caption { left: -17px; }
+			.ribbon-inner { align-items: flex-start; flex-direction: column; gap: 4px; }
+			.letter-section { padding-bottom: 90px; padding-top: 90px; }
+			.letter-grid { display: block; }
+			.letter-copy { font-size: 1.15rem; margin-top: 42px; }
+			.memories { padding-left: 22px; padding-right: 22px; }
+			.memories-head { align-items: flex-start; flex-direction: column; gap: 20px; }
+			.memory-grid { grid-template-columns: 1fr; }
+			.memory:nth-child(2) { transform: none; }
+			.closing { padding: 90px 22px 70px; }
+		}
+		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+	</style>
+</head>
+<body>
+	<div class="page-shell" id="top">
+		<header class="topbar">
+			<div class="mark">Т + С</div>
+			<a class="nav-link" href="#letter">Наше письмо</a>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="hero-copy reveal">
+					<div class="eyebrow">Семейный архив · 2026</div>
+					<h1>Любовь, которой<br>идёт <em>годы.</em></h1>
+					<p class="hero-lede">Бабушке Томаре и дедушке Сереже — в день вашей свадьбы, от всей семьи и с самым большим теплом.</p>
+					<div class="hero-actions">
+						<a class="button" href="#letter">Открыть письмо</a>
+						<a class="quiet-link" href="#memories">Вспомнить главное</a>
+					</div>
+				</div>
+				<div class="portrait-wrap reveal reveal-delay">
+					<div class="portrait" role="img" aria-label="Свадебный букет и кольца"></div>
+					<div class="portrait-caption"><strong>Томара + Сережа</strong><span>вместе — это дом</span></div>
+				</div>
+			</section>
+
+			<div class="ribbon"><div class="ribbon-inner"><span>С годовщиной свадьбы</span><strong>Пусть впереди будет ещё сто красивых историй</strong></div></div>
+
+			<section class="letter-section" id="letter">
+				<div class="section-label">Письмо для вас</div>
+				<div class="letter-grid">
+					<h2>Два сердца.<br>Одна история.</h2>
+					<div class="letter-copy">
+						<p>Дорогие бабушка Томара и дедушка Сережа!</p>
+						<p>Ваш союз — это наша семейная опора и самый тёплый пример того, что настоящая любовь живёт в заботе, терпении, смехе и простых ежедневных «я рядом».</p>
+						<p>Желаем вам здоровья, спокойных радостей, уютных вечеров и ещё множества дней, которые хочется запомнить. Спасибо, что своим счастьем учите нас любить.</p>
+						<p class="signature">С бесконечной любовью,<br>ваша семья</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="memories" id="memories">
+				<div class="memories-inner">
+					<div class="memories-head"><div><div class="section-label">То, что остаётся</div><h2>Секрет вашей<br>долгой любви</h2></div><p class="memories-note">Она складывается из маленьких вещей, которые каждый день становятся большими.</p></div>
+					<div class="memory-grid">
+						<article class="memory"><div class="memory-number">01 / 03</div><h3>Слышать</h3><p>Замечать настроение друг друга даже без лишних слов.</p></article>
+						<article class="memory"><div class="memory-number">02 / 03</div><h3>Смеяться</h3><p>Сохранять лёгкость и находить повод для улыбки в каждом дне.</p></article>
+						<article class="memory"><div class="memory-number">03 / 03</div><h3>Беречь</h3><p>Быть командой, в которой всегда есть место нежности.</p></article>
+					</div>
+				</div>
+			</section>
+
+			<section class="closing">
+				<div class="heart">♥</div>
+				<h2>За вашу любовь,<br>которую видит вся семья</h2>
+				<p>С праздником, родные. Пусть ваш общий путь будет светлым, добрым и долгим.</p>
+				<a class="button" href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">В начало</a>
+			</section>
+		</main>
+		<footer>Сделано с любовью для Вас · 2026</footer>
+	</div>
+</body>
+</html>
